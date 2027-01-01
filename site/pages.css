@@ -1,0 +1,23 @@
+/* Служебные страницы: тот же язык, что на главной — чёрный, белый, красный */
+:root{--ink:#0e0e0d;--paper:#efeee8;--red:#e0261c;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-color:var(--red);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--gut);background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;z-index:5}
+.top a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;font-size:15px}
+.brand i{width:14px;height:14px;background:var(--red)}
+.brand small{font-size:11px;letter-spacing:0;border:1px solid var(--paper);border-radius:99px;padding:2px 9px;white-space:nowrap}
+main{padding:clamp(56px,11vh,130px) var(--gut) 110px;min-height:70vh}
+h1{margin:0 0 56px;font-size:clamp(48px,11vw,168px);font-weight:880;letter-spacing:-.065em;line-height:.9;overflow-wrap:break-word}
+h1::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.08em;background:var(--red)}
+.text{max-width:760px}
+h2{margin:56px 0 14px;padding-top:22px;border-top:3px solid var(--ink);font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;line-height:1.1}
+ul{padding:0;list-style:none}li{position:relative;padding:0 0 12px 28px}
+li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;background:var(--red)}
+pre{white-space:pre-wrap;background:var(--ink);color:var(--paper);padding:clamp(20px,4vw,40px);font-size:14px;line-height:1.6}
+footer{display:flex;flex-wrap:wrap;gap:10px 28px;padding:40px var(--gut);background:var(--ink);color:var(--paper);font-size:15px}
+.lost{background:var(--red);color:var(--paper);display:flex;flex-direction:column;min-height:100vh}.lost main{flex:1}
+.lost h1::after{background:var(--ink)}
+.lost main a{font-weight:800}

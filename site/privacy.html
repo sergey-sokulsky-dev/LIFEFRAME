@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0e0d">
+<title>Приватность — LIFEFRAME</title>
+<meta name="description" content="Политика приватности LIFEFRAME: все расчёты локальные, без облака и телеметрии.">
+<link rel="canonical" href="https://sergey-sokulsky-dev.github.io/LIFEFRAME/privacy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><i></i>LIFEFRAME <small>Public Beta</small></a><a href="./">На главную</a></header>
+<main>
+<h1>Приватность</h1>
+<div class="text">
+<p>Коротко: у проекта нет аккаунтов, аналитики, рекламы и собственного сервера.</p>
+<h2>Этот сайт</h2>
+<ul><li>Cookies не используются.</li><li>Дата рождения и настройки примерки сохраняются только в вашем браузере (localStorage). Удалить их можно, очистив данные сайта.</li><li>Сайт размещён на GitHub Pages. GitHub получает технические данные запроса, включая IP-адрес: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">политика GitHub</a>.</li><li>Если вы нажмёте кнопку прошивки, браузер загрузит инструмент ESP Web Tools с unpkg.com, и этот сервис тоже увидит ваш IP-адрес.</li></ul>
+<h2>Устройство</h2>
+<ul><li>Название домашней сети, пароли, дата рождения и настройки хранятся в памяти самой платы.</li><li>Для точного времени устройство обращается к NTP-серверам, для проверки обновлений — к GitHub.</li><li>Чтобы узнать часовой пояс и время заката и восхода, устройство спрашивает сервис <a href="https://ipwhois.io">ipwho.is</a>. Сервис видит IP-адрес вашей сети и отвечает поясом и примерными координатами. Они сохраняются в памяти платы; дата рождения и пароли не передаются.</li><li>Удержание BOOT три секунды в служебном меню (BIOS) стирает Wi-Fi и пароль устройства. Дата рождения и настройки экрана при этом могут остаться в памяти.</li></ul>
+<h2>Связь</h2>
+<p>Вопросы можно задать через <a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/issues">Issues на GitHub</a>. Не пишите там личные данные: сообщения видны всем.</p>
+</div>
+</main>
+<footer><a href="privacy.html">Приватность</a><a href="license.html">Лицензия</a><a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME">GitHub</a></footer>
+</body>
+</html>

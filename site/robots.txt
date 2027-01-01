@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sergey-sokulsky-dev.github.io/LIFEFRAME/sitemap.xml

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🛠 Разбор частых проблем (TROUBLESHOOTING.md)
+    url: https://github.com/sergey-sokulsky-dev/LIFEFRAME/blob/main/docs/TROUBLESHOOTING.md
+    about: Быстрые решения по экрану, Wi-Fi, паролям и прошивке
+  - name: 🤝 Помощь со сборкой (HELP.md)
+    url: https://github.com/sergey-sokulsky-dev/LIFEFRAME/blob/main/docs/HELP.md
+    about: Пошаговая памятка для тех, кто собирает устройство впервые

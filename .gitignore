@@ -1,0 +1,27 @@
+# OS & Python cache
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+__pycache__/
+*.py[cod]
+
+# Локальное окружение и кэш PlatformIO
+.venv/
+.platformio/
+firmware/.pio/
+dist/
+site/firmware/
+
+# Индексы и кэш редактора
+.vscode/
+.clangd
+.cache/
+compile_commands.json
+firmware/.cache/
+firmware/compile_commands.json
+firmware/.compile_commands_*.json
+firmware/.vscode/
+
+# Личные материалы для продвижения
+marketing/

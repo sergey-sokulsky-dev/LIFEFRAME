@@ -1,0 +1,8 @@
+# Name,   Type, SubType, Offset,   Size,     Flags
+# 4MB Flash layout (ESP32-C6FH4):
+# - factory (1.56 MB): BIOS (Wi-Fi setup + installer; the app updates it over Wi-Fi)
+# - ota_0   (2.37 MB): main LIFEFRAME application installed via OTA (browser upload)
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xE000,   0x2000,
+factory,  app,  factory, 0x10000,  0x190000,
+ota_0,    app,  ota_0,   0x1A0000, 0x260000,

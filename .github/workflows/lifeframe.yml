@@ -1,0 +1,188 @@
+# Всё делает GitHub: проверяет, собирает, выпускает и обновляет сайт.
+# Чтобы выпустить новую версию, поднимите номер в файле VERSION, опишите её в CHANGELOG.md
+# и отправьте в main. Описание выпуска берётся только из CHANGELOG.md.
+name: LIFEFRAME
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION, CHANGELOG.md, tools/release_notes.sh, 'firmware/**', 'site/**', '.github/workflows/lifeframe.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: lifeframe
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Сборка и выпуск
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Сначала решаем, что вообще нужно: собирается только то, у чего новый номер.
+      - name: Что изменилось
+        id: plan
+        run: |
+          app="$(sed -n 's/^app=//p' VERSION | tr -d '[:space:]')"
+          bios="$(sed -n 's/^bios=//p' VERSION | tr -d '[:space:]')"
+          [[ -n "${app}" && -n "${bios}" ]] || { echo "::error::В VERSION нужны строки app= и bios="; exit 1; }
+
+          mkdir -p prev
+          gh release download --repo "${GITHUB_REPOSITORY}" --pattern manifest.json --dir prev || echo '{}' > prev/manifest.json
+
+          envs=""
+          [[ "$(jq -r '.version // empty' prev/manifest.json)" != "${app}" ]] && envs="-e app"
+          url="$(jq -r '.bios_url // empty' prev/manifest.json)"
+          # BIOS собирается при новом номере, а также если в прошлом выпуске нет файлов для сайта.
+          if [[ "$(jq -r '.bios_version // empty' prev/manifest.json)" != "${bios}" ]] \
+             || { [[ -n "${envs}" ]] && ! curl -fsIL "${url%/*}/bootloader.bin" > /dev/null; }; then
+            envs="${envs} -e bios"
+          fi
+          if [[ "${envs}" == *"-e app"* ]]; then tag="v${app}"; else tag="bios-v${bios}"; fi
+
+          if [[ -z "${envs}" ]]; then
+            echo "::notice::Номера в VERSION не изменились: собирать и выпускать нечего."
+          elif gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            echo "::warning::Выпуск ${tag} уже есть. Чтобы выпустить заново, поднимите номер в VERSION."
+          else
+            { echo "tag=${tag}"; echo "envs=${envs}"; echo "app=${app}"; echo "bios=${bios}"; } >> "$GITHUB_OUTPUT"
+          fi
+
+      # Без описания выпуска нет: проверяется до сборки.
+      - name: Описание из CHANGELOG
+        if: steps.plan.outputs.tag
+        run: bash tools/release_notes.sh '${{ steps.plan.outputs.tag }}' > notes.md
+
+      - name: Тесты календаря
+        run: make test
+
+      - uses: actions/setup-python@v7
+        if: steps.plan.outputs.tag
+        with:
+          python-version: '3.12'
+
+      - name: Сборка того, что изменилось
+        if: steps.plan.outputs.tag
+        run: |
+          pip install platformio==6.2.0
+          pio run -d firmware ${{ steps.plan.outputs.envs }}
+
+      # В каждом выпуске есть всё: новое из сборки, прежнее тем же файлом из прошлого выпуска.
+      - name: Собрать файлы выпуска
+        if: steps.plan.outputs.tag
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+          ENVS: ${{ steps.plan.outputs.envs }}
+          APP: ${{ steps.plan.outputs.app }}
+          BIOS: ${{ steps.plan.outputs.bios }}
+        run: |
+          mkdir -p dist
+          prev() { jq -r ".$1" prev/manifest.json; }
+          keep() { # адрес в прошлом выпуске, ожидаемая сумма
+            curl -fsSL "$1" -o "dist/${1##*/}"
+            echo "$2  dist/${1##*/}" | sha256sum -c -
+          }
+          size() { stat -c %s "dist/$1"; }
+          sha() { sha256sum "dist/$1" | cut -d' ' -f1; }
+
+          if [[ "${ENVS}" == *"-e app"* ]]; then
+            app_file="lifeframe-app-v${APP}.bin"
+            cp firmware/.pio/build/app/firmware.bin "dist/${app_file}"
+          else
+            url="$(prev url)"; app_file="${url##*/}"
+            keep "${url}" "$(prev sha256)"
+          fi
+
+          if [[ "${ENVS}" == *"-e bios"* ]]; then
+            bios_file="lifeframe-bios-v${BIOS}.bin"
+            cp firmware/.pio/build/bios/firmware.bin "dist/${bios_file}"
+            # нужны сайту для прошивки из браузера
+            cp firmware/.pio/build/bios/bootloader.bin firmware/.pio/build/bios/partitions.bin dist/
+          else
+            url="$(prev bios_url)"; bios_file="${url##*/}"
+            keep "${url}" "$(prev bios_sha256)"
+            curl -fsSL "${url%/*}/bootloader.bin" -o dist/bootloader.bin
+            curl -fsSL "${url%/*}/partitions.bin" -o dist/partitions.bin
+          fi
+
+          (( $(size "${app_file}") <= 2490368 )) || { echo "::error::Приложение не помещается в раздел"; exit 1; }
+          (( $(size "${bios_file}") <= 1638400 )) || { echo "::error::BIOS не помещается в раздел"; exit 1; }
+
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
+          jq -n --arg v "${APP}" --arg u "${base}/${app_file}" --argjson s "$(size "${app_file}")" --arg h "$(sha "${app_file}")" \
+                --arg bv "${BIOS}" --arg bu "${base}/${bios_file}" --argjson bs "$(size "${bios_file}")" --arg bh "$(sha "${bios_file}")" \
+            '{version:$v, url:$u, size:$s, sha256:$h, bios_version:$bv, bios_url:$bu, bios_size:$bs, bios_sha256:$bh}' \
+            > dist/manifest.json
+          cat dist/manifest.json
+
+      - name: Опубликовать
+        if: steps.plan.outputs.tag
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.plan.outputs.tag }}
+          name: LIFEFRAME ${{ steps.plan.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          body_path: notes.md
+          fail_on_unmatched_files: true
+          files: dist/*
+
+      # Поправили CHANGELOG.md: описания уже вышедших выпусков обновляются следом.
+      - name: Обновить описания выпусков
+        run: |
+          gh release list --repo "${GITHUB_REPOSITORY}" --limit 100 --json tagName -q '.[].tagName' > tags.txt
+          while read -r tag; do
+            if bash tools/release_notes.sh "${tag}" > old.md; then
+              gh release edit "${tag}" --repo "${GITHUB_REPOSITORY}" --notes-file old.md
+            else
+              echo "::notice::Для ${tag} нет раздела в CHANGELOG.md: описание не менялось."
+            fi
+          done < tags.txt
+
+  site:
+    name: Сайт
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Из браузера прошивается только выпущенный BIOS, а не черновик из main.
+      - name: BIOS из последнего выпуска
+        run: |
+          gh release download --repo "${GITHUB_REPOSITORY}" --pattern manifest.json --dir prev || { echo "::notice::Выпусков ещё нет: сайт без прошивки."; exit 0; }
+          bios="$(jq -r .bios_version prev/manifest.json)"
+          url="$(jq -r .bios_url prev/manifest.json)"
+          mkdir -p site/firmware
+          curl -fsSL "${url}" -o site/firmware/bios.bin
+          echo "$(jq -r .bios_sha256 prev/manifest.json)  site/firmware/bios.bin" | sha256sum -c -
+          curl -fsSL "${url%/*}/bootloader.bin" -o site/firmware/bootloader.bin \
+            || { echo "::notice::В выпуске нет файлов для прошивки из браузера: сайт без прошивки."; rm -rf site/firmware; exit 0; }
+          curl -fsSL "${url%/*}/partitions.bin" -o site/firmware/partitions.bin
+          head -c 8192 /dev/zero | tr '\0' '\377' > site/firmware/otadata.bin
+          jq -n --arg v "${bios}" '{name:"LIFEFRAME BIOS", version:$v, new_install_prompt_erase:true,
+            builds:[{chipFamily:"ESP32-C6", parts:[
+              {path:"bootloader.bin", offset:0}, {path:"partitions.bin", offset:32768},
+              {path:"otadata.bin", offset:57344}, {path:"bios.bin", offset:65536}]}]}' > site/firmware/manifest.json
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

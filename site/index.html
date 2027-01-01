@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0e0d">
+<meta name="description" content="LIFEFRAME: Сверху прожитое, снизу эта неделя. Клетка — это неделя, квадрат — это день. Настольный экран на электронной бумаге.">
+<title>LIFEFRAME — время, которое можно увидеть</title>
+<meta property="og:image" content="https://sergey-sokulsky-dev.github.io/LIFEFRAME/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://sergey-sokulsky-dev.github.io/LIFEFRAME/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="LIFEFRAME — время, которое можно увидеть">
+<meta property="og:description" content="Сверху прожитое, снизу эта неделя: настольный экран на электронной бумаге.">
+<meta property="og:url" content="https://sergey-sokulsky-dev.github.io/LIFEFRAME/">
+<link rel="stylesheet" href="app.css">
+<script src="poster.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#shots">К содержимому</a>
+<div class="progress"></div>
+<header class="top">
+  <a class="brand" href="#life"><i></i>LIFEFRAME <small>Public Beta</small></a>
+  <nav aria-label="Разделы"><a href="#shots">Устройство</a><a href="#preview">Примерить</a><a href="#parts">Детали</a><a class="keep" href="#build">Собрать</a><a href="#faq">Вопросы</a><a class="keep" href="book.html">Книга</a></nav>
+</header>
+<main>
+<section class="life" id="life">
+  <div class="stage">
+    <canvas id="world" role="img" aria-label="Прожитые недели клетками"></canvas>
+    <div class="intro">
+      <div><h1>Прожитое<br>на одном листе.</h1><p class="concept">Настольный экран на электронной бумаге. Сверху прожитое, снизу эта неделя: клетка — это неделя, квадрат — это день.</p><p class="go"><a href="#shots">Как он выглядит</a><a href="#preview">Примерить на себя</a></p></div>
+      <label class="born">Ваша дата рождения<input type="date" data-birth min="1900-01-01"></label>
+    </div>
+    <div class="tally">
+      <span class="cue">Листайте вниз</span>
+    </div>
+    <div class="say top-say"><h2>Вот эта.</h2></div>
+    <div class="say"><h2>Семь квадратов.</h2><p>Сверху прожитое, снизу эта неделя: клетка — это неделя, квадрат — это день. Каждая закрытая неделя добавляет клетку.</p></div>
+    <div class="say top-say"><h2>Что в них будет?</h2></div>
+  </div>
+</section>
+
+
+
+
+
+<section class="shots" id="shots" aria-labelledby="shots-title">
+  <h2 id="shots-title">Как он<br>выглядит.</h2>
+  <p>3D-визуализация по настоящим моделям корпуса, это не фото. Цвет пластика условный.</p>
+  <div class="grid">
+    <figure class="wide"><img src="photo/desk.jpg" width="1600" height="1000" loading="lazy" alt="Устройство на столе рядом с чашкой и книгами"><figcaption>На столе.</figcaption></figure>
+    <figure><img src="photo/device.jpg" width="1600" height="1200" loading="lazy" alt="Устройство в три четверти"><figcaption>Корпус 122 × 187 мм, толщина около 18 мм.</figcaption></figure>
+    <figure><img src="photo/cable.jpg" width="1600" height="1120" loading="lazy" alt="Кабель USB-C выходит сбоку"><figcaption>Кабель выходит сбоку.</figcaption></figure>
+    <figure class="wide"><img src="photo/parts.jpg" width="1600" height="1200" loading="lazy" alt="Части: передняя рамка, панель, внутренний каркас, задняя крышка"><figcaption>Рамка, экран, каркас и крышка.</figcaption></figure>
+  </div>
+</section>
+
+<section class="object" id="preview">
+  <div class="wall"><div class="frame"><canvas id="preview-canvas" width="480" height="800" role="img" aria-label="Так будет выглядеть экран"></canvas></div></div>
+  <div class="tune">
+    <h2>Поставьте его на стол.</h2>
+    <p>Матовая электронная бумага, три цвета, без подсветки. Картинка держится даже без питания и меняется несколько раз в сутки: новый день, закат, восход. Примерьте свою.</p>
+    <div class="control"><label for="birth">Дата рождения</label><input id="birth" type="date" data-birth min="1900-01-01"></div>
+    <p>На самом экране фон меняется сам: от восхода до заката бумага, ночью тёмный.</p>
+    <p>Пропорции корпуса настоящие. Настройки остаются только в этом браузере.</p>
+  </div>
+</section>
+
+<section class="film" id="video">
+  <div><h2>36 секунд<br>о неделях.</h2><p>Короткий ролик с музыкой: зачем эта вещь.</p></div>
+  <video controls playsinline preload="none" width="720" height="1280" poster="video.jpg" aria-label="Ролик о LIFEFRAME: прожитые недели заполняют лист, затем появляются семь квадратов дней">
+    <source src="video.mp4" type="video/mp4">
+    <a href="video.mp4">Скачать ролик</a>
+  </video>
+  <div class="demo"><h3>Как это собрать и включить</h3><p>2 минуты 40 секунд с озвучкой: детали, сборка, прошивка, настройка с телефона. Это визуализация, а не видеосъёмка.</p>
+    <video controls playsinline preload="none" width="1280" height="720" poster="video-demo.jpg" aria-label="Демонстрация LIFEFRAME с субтитрами: сборка, прошивка из браузера, настройка с телефона и календарь">
+      <source src="video-demo.mp4" type="video/mp4">
+      <a href="video-demo.mp4">Скачать демонстрацию</a>
+    </video>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <p data-ink>«Мне тридцать» звучит как мелочь. <em>А это множество недель, и каждую вы прожили.</em></p>
+  <p data-ink>Вы не тратите жизнь, вы её пишете. <em>Красное ещё не высохло. Чёрное уже не переписать.</em></p>
+  <p data-ink>Экран знает только время. <em>Смысл знаете только вы.</em> И пока эта неделя красная у вас, она красная и у тех, кого вы любите.</p>
+  <p class="sign">Первая версия, бета: часть функций ещё не проверена на настоящей плате. — Сергей</p>
+</section>
+
+<section class="parts" id="parts">
+  <h2>Две детали<br>и кабель.</h2>
+  <p>Плата и экран соединяются одним шлейфом, паять ничего не нужно. Блок питания, аккумулятор и корпус подбираются по желанию. Цены и наличие проверяйте у продавца.</p>
+  <ul class="rows">
+    <li><h3>Плата ESP32-C6</h3><p>SEENGREAT E-Paper Driver: считает недели, выходит в Wi-Fi и управляет экраном.</p><a href="https://www.amazon.de/dp/B0GHM36X7N" target="_blank" rel="noopener">Amazon.de ↗</a></li>
+    <li><h3>Экран 7.5″</h3><p>Waveshare E-Paper (B): чёрный, белый, красный. Нужна версия Raw Panel, без платы.</p><a href="https://www.amazon.de/dp/B075YVYT1Z" target="_blank" rel="noopener">Amazon.de ↗</a></li>
+    <li><h3>Кабель USB-C</h3><p>С передачей данных. Через кабель только для зарядки прошить плату не получится.</p><span class="opt">Любой data-кабель</span></li>
+    <li><h3>Блок питания</h3><p>Обычный USB 5 В для постоянной работы.</p><span class="opt">Любой USB</span></li>
+    <li><h3>Аккумулятор</h3><p>Li-Po 503450, 3.7 V 1000 mAh, JST PH2.0. Обязательно проверьте полярность.</p><a href="https://www.amazon.de/dp/B0D7VZJDXB" target="_blank" rel="noopener">По желанию ↗</a></li>
+    <li><h3>Корпус</h3><p>epaper_case_75: три детали для 3D-печати из PETG. Подойдёт и любая рамка.</p><a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/tree/main/cad/0.1.0" target="_blank" rel="noopener">Файлы ↗</a></li>
+  </ul>
+  <details class="spec"><summary>Что внутри</summary>
+    <dl><dt>Панель</dt><dd>7,5″, 480 × 800, чёрный, белый и красный, контроллер UC8179</dd><dt>Плата</dt><dd>ESP32-C6, RISC-V 160 МГц, Wi-Fi 6, 4 МБ Flash, USB-C</dd><dt>Подключение</dt><dd>Шлейф FPC 24 pin, SPI</dd><dt>Две программы</dt><dd>BIOS для настройки и приложение, которое рисует сетку. Обновляются по отдельности; новая версия сначала проходит пробный запуск, неудачная откатывается</dd><dt>Обновления</dt><dd>По Wi-Fi из GitHub с проверкой SHA-256</dd><dt>Приватность</dt><dd>Без облака и подписки. Дата рождения остаётся в памяти платы</dd></dl>
+  </details>
+</section>
+
+<section class="build" id="build">
+  <h2>От коробки<br>до стола.</h2>
+  <ol>
+    <li style="--i:0"><div><h3>Соедините плату и экран</h3><p>При отключённом питании поставьте переключатели <b>S1</b> и <b>S2</b> в положение <b>ON</b>. Откройте защёлку, вставьте шлейф до упора золотистыми контактами вниз и закройте.</p><p class="warn">Панель стеклянная и тонкая: не сгибайте шлейф и не давите на экран.</p></div></li>
+    <li style="--i:1"><div><h3>Прошейте BIOS из браузера</h3><p>Подключите плату к компьютеру и откройте эту страницу в Chrome или Edge. Python и PlatformIO не нужны.</p><div id="flasher"><button class="button" type="button" id="load-flasher">Открыть прошивку по USB</button></div><p class="warn">Кнопка загрузит инструмент ESP Web Tools с сервера unpkg.com. Новой плате может понадобиться стереть память, это нормально.</p></div></li>
+    <li style="--i:2"><div><h3>Подключите к Wi-Fi</h3><p>Отсканируйте QR-код с экрана или выберите сеть <b>LIFEFRAME-Setup</b> и введите пароль с экрана. Укажите домашнюю сеть 2,4 ГГц и придумайте пароль устройства, затем укажите дату рождения.</p></div></li>
+    <li style="--i:3"><div><h3>Подождите несколько минут</h3><p>Устройство само скачает приложение с GitHub, проверит файл и покажет сетку жизни. Настройки потом меняются на <b>lifeframe.local</b>, логин <b>admin</b>.</p></div></li>
+    <li style="--i:4"><div><h3>Соберите в корпус</h3><p>Для корпуса <b>epaper_case_75</b> зачистите 4 внутренних угла окна, уложите плату и батарею в каркас <b>Body22</b> и закройте крышкой <b>Body13</b>. Корпус настольный: креплений на стену нет, провод USB-C выходит сбоку.</p></div></li>
+  </ol>
+  <p class="links"><a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/blob/main/docs/TROUBLESHOOTING.md" target="_blank" rel="noopener">Разбор проблем ↗</a><a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">Руководство ↗</a><a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/releases" target="_blank" rel="noopener">Выпуски прошивки ↗</a></p>
+</section>
+
+<section class="faq" id="faq">
+  <div><h2>Вопросы.</h2></div>
+  <div class="qa">
+<details><summary>Нужно ли уметь программировать или паять?</summary><p>Нет. Шлейф вставляется в разъём, а BIOS прошивается кнопкой в браузере.</p></details>
+<details><summary>Почему экран обновляется не мгновенно?</summary><p>Трёхцветная электронная бумага делает несколько проходов и при этом мигает 15–20 секунд. Затем изображение держится без подсветки.</p></details>
+<details><summary>Нужен ли Wi-Fi постоянно?</summary><p>Wi-Fi нужен для настройки, точного времени и обновлений. Если сеть пропала, календарь идёт по часам платы, а после отключения питания на экране остаётся последняя картинка.</p></details>
+<details><summary>Работает ли от батарейки?</summary><p>Да. Настраивать ничего не нужно: устройство само решает, как часто менять экран, чтобы беречь заряд. Когда заряда остаётся около 10%, на весь экран появляется батарейка со словом «Зарядите»: подключите кабель, и календарь вернётся. Подходит Li-Po 3.7V 1000mAh 503450 (JST PH2.0). Перед подключением обязательно проверьте полярность (+ / -) на разъёме платы.</p></details>
+<details><summary>Где взять 3D-модель корпуса?</summary><p>Трёхкомпонентный корпус <a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/blob/main/cad/README.md" target="_blank" rel="noopener">epaper_case_75 ↗</a> (Body1, Body13, Body22) лежит в папке <code>cad/0.1.0/</code> (.stl, .f3d, .f3z, чертёж). Печатается из PETG на Bambu Lab P2S со стандартным профилем. Экран входит в окно туго: внутренние углы окна стоит слегка зачистить.</p></details>
+<details><summary>Как сбросить Wi-Fi и пароль?</summary><p>Выключите роутер, затем выключите и включите питание устройства. Примерно через 4 минуты на экране появится настройка: включите роутер и задайте Wi-Fi и новый пароль. Разбирать корпус не нужно.</p></details>
+<details><summary>Как считаются недели?</summary><p>На каждый год жизни приходится ровно 52 клетки, от дня рождения до дня рождения. Семь квадратов внизу это обычная неделя, с понедельника по воскресенье.</p></details>
+<details><summary>Может ли обновление сломать устройство?</summary><p>Новая версия сначала проходит пробный запуск, а если не справилась, возвращается прежняя. Повреждённую память это не чинит: тогда поможет прошивка по USB. На настоящей плате этот порядок ещё не проверен.</p></details>
+<details><summary>Куда уходят мои данные?</summary><p>Дата рождения и пароль Wi-Fi хранятся в памяти платы. Облака и аккаунтов нет; устройство рассчитано на доверенную домашнюю сеть. Подробнее: <a href="privacy.html">«Приватность»</a> и <a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md ↗</a>.</p></details>
+<details><summary>Можно ли изменять проект или продавать устройства?</summary><p>Без письменного разрешения автора нельзя. Условия на странице <a href="license.html">«Лицензия»</a>.</p></details>
+  </div>
+</section>
+
+<section class="make" id="make">
+  <div id="get"><h2>Хотите такой?</h2><p>Напишите мне на GitHub, и я свяжусь с вами. Цену и доставку обсудим лично: они зависят от деталей и пересылки.</p><p><a class="button" href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/issues/new?template=want_device.md" target="_blank" rel="noopener">Написать ↗</a></p><p>Разбираетесь сами? Прошивка, инструкции и 3D-файлы открыты.</p><p><a class="button line" href="https://github.com/sergey-sokulsky-dev/LIFEFRAME" target="_blank" rel="noopener">Проект на GitHub ↗</a></p></div>
+  <form id="ask">
+    <h3>Задать вопрос</h3>
+    <p class="note">Откроется черновик обращения на GitHub (нужна учётная запись). Обращения видны всем: не пишите пароли, адрес и дату рождения.</p>
+    <label for="ask-topic">С чем помочь</label><select id="ask-topic"><option>Выбор деталей</option><option>Соединение платы и экрана</option><option>Прошивка по USB</option><option>Wi-Fi и настройка</option><option>Корпус</option><option>Другое</option></select>
+    <label for="ask-text">Что происходит</label><textarea id="ask-text" rows="5" maxlength="1500" placeholder="Что вы сделали, что увидели и чего ожидали"></textarea>
+    <div class="row"><button class="button" type="submit">Открыть черновик</button><button class="button line" type="button" id="ask-copy">Скопировать текст</button></div>
+    <p class="note" id="ask-status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <canvas class="mark" role="img" aria-label="LIFEFRAME"></canvas>
+  <div class="foot">
+    <p>Сделано с любовью. © 2026 Sergey Sokulsky.</p>
+    <nav aria-label="Ссылки"><a href="book.html">Книга</a><a href="https://github.com/sergey-sokulsky-dev/LIFEFRAME/tree/main/docs" target="_blank" rel="noopener">Документация</a><a href="privacy.html">Приватность</a><a href="license.html">Лицензия</a></nav>
+  </div>
+</footer>
+</body>
+</html>
