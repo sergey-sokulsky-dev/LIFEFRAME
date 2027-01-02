@@ -200,6 +200,9 @@ const String& opaqueValue() {
 // Значение поля из заголовка «Digest a="..", b=..».
 String digestParam(const String& header, const char* name) {
     const int len = header.length();
+    if (len < 7 || !header.substring(0, 7).equalsIgnoreCase("Digest ")) {
+        return "";
+    }
     int i = 7; // после "Digest "
     while (i < len) {
         while (i < len && (header[i] == ' ' || header[i] == ',')) ++i;
@@ -210,10 +213,12 @@ String digestParam(const String& header, const char* name) {
         ++i;
         String value;
         if (i < len && header[i] == '"') {
-            const int start = ++i;
-            while (i < len && header[i] != '"') ++i;
-            value = header.substring(start, i);
             ++i;
+            while (i < len && header[i] != '"') {
+                if (header[i] == '\\' && i + 1 < len) ++i;
+                value += header[i++];
+            }
+            if (i < len) ++i;
         } else {
             const int start = i;
             while (i < len && header[i] != ',') ++i;
@@ -410,7 +415,7 @@ bool isAuthenticated(WebServer& server) {
 
     const String header = server.header("Authorization");
     // Пустой запрос и вход открытым паролем (Basic) не считаются попыткой подбора.
-    if (!header.startsWith("Digest ")) {
+    if (header.length() < 7 || !header.substring(0, 7).equalsIgnoreCase("Digest ")) {
         return false;
     }
     if (!isPasswordRight(server, header)) {
@@ -430,14 +435,10 @@ uint32_t lastAuthMs() {
     return lastSuccessMs;
 }
 
-bool requireAuth(WebServer& server) {
-    if (isAuthenticated(server)) {
-        return true;
-    }
-
+void sendAuthChallenge(WebServer& server) {
     if (getLockoutRemainingSeconds(server) > 0) {
         sendLockoutResponse(server);
-        return false;
+        return;
     }
 
     String challenge = String("Digest realm=\"") + kRealm + "\", qop=\"auth\", nonce=\"" + makeNonce()
@@ -445,6 +446,14 @@ bool requireAuth(WebServer& server) {
     if (lastNonceStale) challenge += ", stale=true";
     server.sendHeader("WWW-Authenticate", challenge);
     server.send(401, "text/plain; charset=utf-8", "Требуется авторизация");
+}
+
+bool requireAuth(WebServer& server) {
+    if (isAuthenticated(server)) {
+        return true;
+    }
+
+    sendAuthChallenge(server);
     return false;
 }
 

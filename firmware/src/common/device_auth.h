@@ -41,6 +41,9 @@ bool isAuthenticated(WebServer& server);
 // При блокировке отправляет 429 Too Many Requests; иначе при отсутствии авторизации — 401.
 bool requireAuth(WebServer& server);
 
+// Отправляет 429 (если заблокирован) или 401 Digest challenge без повторного учёта ошибки.
+void sendAuthChallenge(WebServer& server);
+
 // Время (millis) последнего успешного входа, 0 — входа не было.
 uint32_t lastAuthMs();
 

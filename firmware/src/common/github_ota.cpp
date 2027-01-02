@@ -126,8 +126,20 @@ bool fetchLatestRelease(ReleaseInfo& out) {
         return false;
     }
 
+    constexpr int kMaxManifestBytes = 8192;
+    const int contentLen = http.getSize();
+    if (contentLen > kMaxManifestBytes) {
+        out.error = "manifest.json слишком большой.";
+        http.end();
+        return false;
+    }
+
     String payload = http.getString();
     http.end();
+    if (payload.length() == 0 || payload.length() > kMaxManifestBytes) {
+        out.error = "Некорректный размер manifest.json.";
+        return false;
+    }
 
     if (!extractJsonString(payload, "version", out.version) ||
         !extractJsonString(payload, "url", out.url)) {

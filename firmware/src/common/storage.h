@@ -82,9 +82,10 @@ bool loadApPasscode(String& outPass);
 bool saveApPasscode(const String& pass);
 void clearApPasscode();
 
-// Читает/сохраняет версию приложения, установленного в ota_0 (для сравнения с GitHub Releases).
+// Читает/сохраняет/удаляет версию приложения, установленного в ota_0 (для сравнения с GitHub Releases).
 bool loadInstalledAppVersion(String& outVer);
 bool saveInstalledAppVersion(const String& ver);
+void clearInstalledAppVersion();
 
 // Читает и сохраняет состояние автообновления.
 void loadUpdateState(UpdateState& out);

@@ -291,6 +291,15 @@ bool saveInstalledAppVersion(const String& ver) {
     return true;
 }
 
+void clearInstalledAppVersion() {
+    Preferences prefs;
+    if (!prefs.begin(kNamespace, false)) {
+        return;
+    }
+    prefs.remove("app_ver");
+    prefs.end();
+}
+
 void loadUpdateState(UpdateState& out) {
     out = UpdateState{};
     Preferences prefs;

@@ -22,4 +22,7 @@ void handleClient();
 // millis() последнего действия пользователя в Live Studio (фоновый опрос статуса не считается).
 unsigned long lastActivityMs();
 
+// Возвращает true один раз, если время задали вручную через /api/time.
+bool takeManualTimeSet();
+
 } // namespace AppWeb

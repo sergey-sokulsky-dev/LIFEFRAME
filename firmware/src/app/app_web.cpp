@@ -12,6 +12,7 @@
 #include "battery_monitor.h"
 #include "common/device_auth.h"
 #include "common/github_ota.h"
+#include "common/json_escape.h"
 #include "common/storage.h"
 #include "common/timezones.h"
 #include "common/web_theme.h"
@@ -28,20 +29,10 @@ std::function<void()> enterBiosCallback;
 
 bool pendingEnterBios = false;
 unsigned long enterBiosAtMs = 0;
+bool manualTimeSet = false;
 
 String jsonEscape(const String& in) {
-    String out;
-    out.reserve(in.length() + 8);
-    for (size_t i = 0; i < in.length(); ++i) {
-        char c = in[i];
-        if (c == '"' || c == '\\') {
-            out += '\\';
-        }
-        if (static_cast<uint8_t>(c) >= 0x20) {
-            out += c;
-        }
-    }
-    return out;
+    return JsonUtil::escape(in);
 }
 
 const char kEditorHtml[] PROGMEM = R"rawliteral(
@@ -749,6 +740,7 @@ void handleApiTime() {
     }
     const struct timeval tv = {static_cast<time_t>(epoch), 0};
     settimeofday(&tv, nullptr);
+    manualTimeSet = true;
     server.send(200, "application/json", "{\"ok\":true}");
     if (refreshCallback) {
         refreshCallback();
@@ -1072,6 +1064,12 @@ void updateState(const Calendar::LifeStats& stats, const Storage::LifeConfig& cf
 
 unsigned long lastActivityMs() {
     return lastUserActivityMs;
+}
+
+bool takeManualTimeSet() {
+    const bool set = manualTimeSet;
+    manualTimeSet = false;
+    return set;
 }
 
 void handleClient() {

@@ -12,6 +12,7 @@
 #include "bios_display.h"
 #include "common/device_auth.h"
 #include "common/github_ota.h"
+#include "common/json_escape.h"
 #include "common/storage.h"
 #include "common/timezones.h"
 #include "common/web_theme.h"
@@ -165,24 +166,7 @@ String renderPageHead(const char* title,
 const char kPageEnd[] = "</div></body></html>";
 
 String jsonEscape(const String& in) {
-    String out;
-    out.reserve(in.length() + 8);
-    for (size_t i = 0; i < in.length(); ++i) {
-        const char c = in[i];
-        switch (c) {
-            case '"':  out += "\\\""; break;
-            case '\\': out += "\\\\"; break;
-            case '\b': out += "\\b";  break;
-            case '\f': out += "\\f";  break;
-            case '\n': out += "\\n";  break;
-            case '\r': out += "\\r";  break;
-            case '\t': out += "\\t";  break;
-            default:
-                if (static_cast<uint8_t>(c) >= 0x20) out += c;
-                break;
-        }
-    }
-    return out;
+    return JsonUtil::escape(in);
 }
 
 // Страница ошибки обновления (GitHub или ручная загрузка). message должен быть предварительно экранирован через htmlEscape().
@@ -897,6 +881,7 @@ void handleOtaUpload() {
         }
         otaSuccess = true;
         Storage::clearBiosStage();
+        Storage::clearInstalledAppVersion();
         Serial.printf("BIOS OTA: success! Wrote %u bytes to ota_0.\n", (unsigned)otaBytesWritten);
     } else if (upload.status == UPLOAD_FILE_ABORTED) {
         if (otaInProgress) {
@@ -909,6 +894,12 @@ void handleOtaUpload() {
 }
 
 void handleOtaDone() {
+    if (otaHttpStatus == 401 || otaHttpStatus == 429) {
+        otaHttpStatus = 400;
+        otaError = "";
+        DeviceAuth::sendAuthChallenge(server);
+        return;
+    }
     if (!DeviceAuth::requireAuth(server)) {
         return;
     }

@@ -755,6 +755,9 @@ void loop() {
 
     if (pendingManualRefresh) {
         pendingManualRefresh = false;
+        if (AppWeb::takeManualTimeSet()) {
+            timeSynced = true;
+        }
         digitalWrite(BoardPins::USER_LED, HIGH);
         syncAndUpdate(true);
         digitalWrite(BoardPins::USER_LED, LOW);
